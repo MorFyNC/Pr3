@@ -1,0 +1,54 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="using:Pr3"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Pr3.Interface3Page">
+<Grid RowDefinitions="Auto,*,Auto">
+        <DockPanel Margin="10">
+            <Image Source="avares://Pr3/Images/logo.png" Height="60" DockPanel.Dock="Left" Margin="0,0,10,0"/>
+            <TextBlock Text="Практика 3"
+                       VerticalAlignment="Center"
+                       FontSize="22"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Right"/>
+        </DockPanel>
+
+        <ScrollViewer Grid.Row="1" Margin="20">
+            <ItemsControl x:Name="CardsControl">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="3" Margin="10" HorizontalAlignment="Center"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:UserCard">
+                        <Border Background="White" CornerRadius="6" Margin="10"
+                                BorderBrush="#ddd" BorderThickness="1" Padding="10">
+                            <StackPanel HorizontalAlignment="Center">
+                                <Image Source="{Binding Image}" Width="120" Height="120" Stretch="Uniform"/>
+                                <TextBlock Text="{Binding Title}" FontWeight="Bold" Margin="0,10,0,2"
+                                           HorizontalAlignment="Center"/>
+                                <TextBlock Text="{Binding Description}" FontStyle="Italic"
+                                           HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="10">
+            <Button x:Name="PrevButton" Content="Назад" Width="100" Margin="5" Click="PrevButton_Click"/>
+            <TextBlock x:Name="PageInfo" VerticalAlignment="Center" Margin="10,0"/>
+            <Button x:Name="NextButton" Content="Вперёд" Width="100" Margin="5" Click="NextButton_Click"/>
+
+            <StackPanel Orientation="Horizontal" Margin="40,0,0,0">
+                <Button x:Name="AddButton" Content="Добавить" Width="120" Margin="5"/>
+                <Button x:Name="EditButton" Content="Редактировать" Width="120" Margin="5"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

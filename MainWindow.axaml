@@ -1,0 +1,22 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Pr3.MainWindow"
+        Title="Pr3">
+    <Grid>
+		<Grid.RowDefinitions>
+            <RowDefinition Height="1*"/>
+            <RowDefinition Height="10*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" HorizontalAlignment="Center">
+			<Button x:Name="Interface1Btn" Click="Interface1_Click">Интерфейс 1</Button>
+			<Button x:Name="Interface2Btn" Click="Interface2_Click">Интерфейс 2</Button>
+			<Button x:Name="Interface3Btn" Click="Interface3_Click">Интерфейс 3</Button>
+        </StackPanel>
+
+        <ContentControl x:Name="MainContentControl" Grid.Row="1"></ContentControl>
+    </Grid>
+</Window>
